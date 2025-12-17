@@ -1,6 +1,6 @@
 -- s.a.b king com GUI do Admin Spammer
 -- se tu que pegou a source e ta se achando o fodao
--- isso aqui é open source seu otario do caralho kakaakak
+-- isso aqui é open source so pra avisar 👍
 
 
     repeat
@@ -16,6 +16,21 @@
     
     local LocalPlayer = Players.LocalPlayer
     local notifications = true
+
+	local notifications = true
+
+-- Adicionar esta função aqui:
+local function notify(title, text, duration)
+    if not notifications then return end
+    
+    pcall(function()
+        StarterGui:SetCore("SendNotification", {
+            Title = title,
+            Text = text,
+            Duration = duration or 3
+        })
+    end)
+end
     -- Comandos divididos em duas ondas
 local firstWave = {"rocket", "balloon"}
 local secondWave = {"jumpscare", "morph", "inverse"}
@@ -99,12 +114,14 @@ end
     end
     
     local RemoteEvent
+local remoteReady = false
 
 task.spawn(function()
     while true do
         local r = findRemote(10)
         if r and r:IsA("RemoteEvent") then
             RemoteEvent = r
+            remoteReady = true
             break
         end
         task.wait(0.5)
@@ -117,6 +134,10 @@ end)
     --------------------------------------------------
     
     local function spamPlayer(player)
+    if not remoteReady then
+        return
+    end
+    
     if player and player.Parent == Players then
         task.spawn(function()
             -- Primeira onda: rocket, balloon
